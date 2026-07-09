@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#F4F7F6;}
+    ::selection{background:#1F8F5F;color:#fff;}
+    a{color:#1F8F5F;}
+    a:hover{color:#0F3D2E;}
+    @media (max-width: 860px){
+      .etd-hero{grid-template-columns:1fr !important;}
+      .etd-nav{display:none !important;}
+      .etd-cards{grid-template-columns:1fr !important;}
+      .etd-topics{grid-template-columns:repeat(2,1fr) !important;}
+      .etd-tracks{grid-template-columns:1fr !important;}
+      .etd-about{grid-template-columns:1fr !important;}
+      .etd-final{flex-direction:column !important;align-items:flex-start !important;}
+    }
+  </style>
+</helmet>
+
+<div style="font-family:'Inter',sans-serif;color:#0F3D2E;background:#F4F7F6;min-height:100vh;">
+
+  <!-- HEADER -->
+  <header data-screen-label="Home — Header" style="position:sticky;top:0;z-index:20;background:#FFFFFF;border-bottom:1px solid #E6ECE9;">
+    <div style="max-width:1240px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <svg width="38" height="38" viewBox="0 0 56 56" style="flex-shrink:0;">
+          <rect x="1" y="1" width="54" height="54" rx="12" fill="#1F8F5F"/>
+          <path d="M14 20 H24 M14 28 H20" stroke="#BFE7D3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 20 V32 M20 20 V28" stroke="#BFE7D3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 33 L25 40 L42 16" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;line-height:1;">Excel <span style="color:#1F8F5F;">Top Dicas</span></div>
+      </div>
+      <nav class="etd-nav" style="display:flex;gap:32px;font-size:14px;font-weight:600;color:#334C45;">
+        <a href="#inicio" style="text-decoration:none;color:inherit;">Início</a>
+        <a href="#videos" style="text-decoration:none;color:inherit;">Vídeos</a>
+        <a href="#trilhas" style="text-decoration:none;color:inherit;">Trilhas</a>
+        <a href="#sobre" style="text-decoration:none;color:inherit;">Sobre</a>
+        <a href="#contato" style="text-decoration:none;color:inherit;">Contato</a>
+      </nav>
+      <a href="#" style="text-decoration:none;background:#1F8F5F;color:#fff;font-weight:600;font-size:14px;padding:11px 20px;border-radius:7px;white-space:nowrap;">Ver canal no YouTube</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" data-screen-label="Home — Hero" style="max-width:1240px;margin:0 auto;padding:72px 32px 64px;">
+    <div class="etd-hero" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#E7F5EE;color:#146B45;font-size:13px;font-weight:600;padding:7px 14px;border-radius:20px;margin-bottom:24px;">
+          <span>📊</span>
+          <span style="font-family:'Inter',sans-serif;">canal de Excel para o dia a dia</span>
+        </div>
+        <h1 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:48px;line-height:1.12;letter-spacing:-0.01em;margin:0 0 20px;">Aprenda Excel com dicas rápidas, práticas e aplicáveis no trabalho</h1>
+        <p style="font-size:17px;line-height:1.7;color:#425951;max-width:520px;margin:0 0 32px;">Tutoriais, fórmulas, automações e desafios para você ganhar tempo, resolver problemas reais e dominar planilhas com mais confiança.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#videos" style="text-decoration:none;background:#1F8F5F;color:#fff;font-weight:600;font-size:15px;padding:14px 26px;border-radius:7px;">Ver vídeos em destaque</a>
+          <a href="#sobre" style="text-decoration:none;background:transparent;border:1.5px solid #123B4A;color:#123B4A;font-weight:600;font-size:15px;padding:12.5px 26px;border-radius:7px;">Conhecer o canal</a>
+        </div>
+      </div>
+
+      <div style="position:relative;height:420px;">
+        <!-- spreadsheet card -->
+        <div style="position:absolute;top:0;left:0;width:78%;background:#fff;border:1px solid #E1E9E6;border-radius:8px;box-shadow:0 12px 32px rgba(15,61,46,0.10);overflow:hidden;">
+          <div style="background:#123B4A;padding:10px 16px;display:flex;gap:6px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#F2C94C;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#8FD9B6;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#fff;opacity:0.4;"></div>
+          </div>
+          <div style="padding:16px;">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;">
+              <sc-for list="{{ heroCells }}" as="cell" hint-placeholder-count="16">
+                <div style="background:{{ cell.bg }};color:{{ cell.color }};font-size:11px;font-weight:600;padding:8px 6px;border-radius:3px;text-align:center;font-family:'Inter',monospace;">{{ cell.v }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <!-- chart badge -->
+        <div style="position:absolute;bottom:6px;left:6px;width:64%;background:#0F3D2E;border-radius:8px;box-shadow:0 12px 32px rgba(15,61,46,0.18);padding:18px 18px 14px;">
+          <div style="color:#8FD9B6;font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:10px;">produtividade / mês</div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:56px;">
+            <sc-for list="{{ heroBars }}" as="bar" hint-placeholder-count="7">
+              <div style="width:100%;background:{{ bar.color }};height:{{ bar.h }};border-radius:2px;"></div>
+            </sc-for>
+          </div>
+        </div>
+        <!-- video thumb tile -->
+        <div style="position:absolute;top:14%;right:0;width:44%;border-radius:8px;overflow:hidden;box-shadow:0 12px 28px rgba(15,61,46,0.16);border:3px solid #fff;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="hero-thumb" style="width:100%;height:120px;" shape="rect" placeholder="thumbnail de vídeo" hint-size="100%,120px"></x-import>
+        </div>
+        <!-- check badge -->
+        <div style="position:absolute;bottom:-4px;right:8%;background:#F2C94C;color:#0F3D2E;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(15,61,46,0.18);">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 13 L9 18 L20 5" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED VIDEOS -->
+  <section id="videos" data-screen-label="Home — Vídeos em destaque" style="max-width:1240px;margin:0 auto;padding:64px 32px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#1F8F5F;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Vídeos em destaque</div>
+        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;margin:0;">Os mais assistidos do canal</h2>
+      </div>
+      <a href="#" style="text-decoration:none;font-weight:600;font-size:14px;color:#123B4A;">Ver todos os vídeos →</a>
+    </div>
+
+    <div class="etd-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <sc-for list="{{ videos }}" as="v" hint-placeholder-count="6">
+        <div style="background:#fff;border:1px solid #E6ECE9;border-radius:8px;box-shadow:0 2px 10px rgba(15,61,46,0.05);overflow:hidden;display:flex;flex-direction:column;">
+          <div style="position:relative;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ v.id }}" style="width:100%;height:168px;" shape="rect" placeholder="thumbnail 16:9" hint-size="100%,168px"></x-import>
+            <div style="position:absolute;bottom:8px;right:8px;background:rgba(15,61,46,0.85);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;">{{ v.duration }}</div>
+          </div>
+          <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;font-weight:700;color:#1F8F5F;text-transform:uppercase;letter-spacing:0.04em;">{{ v.category }}</span>
+              <span style="font-size:11px;font-weight:600;padding:4px 9px;border-radius:5px;background:{{ v.levelBg }};color:{{ v.levelColor }};">{{ v.level }}</span>
+            </div>
+            <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;line-height:1.35;">{{ v.title }}</div>
+            <a href="#" style="text-decoration:none;font-weight:600;font-size:13px;color:#123B4A;margin-top:auto;">Assistir agora →</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- LEARN BY TOPIC -->
+  <section data-screen-label="Home — Aprenda por tema" style="background:#FFFFFF;border-top:1px solid #E6ECE9;border-bottom:1px solid #E6ECE9;padding:64px 32px;">
+    <div style="max-width:1240px;margin:0 auto;">
+      <div style="font-size:13px;font-weight:700;color:#1F8F5F;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Categorias</div>
+      <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;margin:0 0 32px;">Aprenda por tema</h2>
+      <div class="etd-topics" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+          <div style="border:1px solid #E6ECE9;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:8px;background:#E7F5EE;display:flex;align-items:center;justify-content:center;" data-icon-svg="{{ t.icon }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F8F5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" dangerouslySetInnerHTML="{{ t.iconHtml }}"></svg>
+            </div>
+            <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;">{{ t.name }}</div>
+            <div style="font-size:14px;line-height:1.55;color:#4C5F5A;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section id="trilhas" data-screen-label="Home — Trilhas recomendadas" style="max-width:1240px;margin:0 auto;padding:64px 32px;">
+    <div style="font-size:13px;font-weight:700;color:#1F8F5F;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Trilhas recomendadas</div>
+    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;margin:0 0 32px;">Um caminho, não só uma playlist</h2>
+    <div class="etd-tracks" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <sc-for list="{{ tracks }}" as="tr" hint-placeholder-count="5">
+        <div style="background:#fff;border:1px solid #E6ECE9;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#0F3D2E;color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">{{ tr.step }}</div>
+            <div style="font-size:12px;font-weight:600;color:#7C8C87;">{{ tr.lessons }} vídeos</div>
+          </div>
+          <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:17px;">{{ tr.name }}</div>
+          <div style="font-size:14px;line-height:1.55;color:#4C5F5A;flex:1;">{{ tr.desc }}</div>
+          <a href="#" style="text-decoration:none;font-weight:600;font-size:13px;color:#1F8F5F;">Começar trilha →</a>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="sobre" data-screen-label="Home — Sobre o criador" style="background:#0F3D2E;padding:72px 32px;">
+    <div class="etd-about" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:0.55fr 1fr;gap:56px;align-items:center;">
+      <div style="width:100%;max-width:340px;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="creator-photo" style="width:100%;height:340px;" shape="rounded" radius="12" placeholder="foto do criador" hint-size="100%,340px"></x-import>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#8FD9B6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Sobre o criador</div>
+        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#fff;margin:0 0 20px;line-height:1.25;">Excel aplicado à realidade de quem trabalha e estuda</h2>
+        <p style="font-size:17px;line-height:1.75;color:#CFE9DC;max-width:560px;margin:0 0 24px;">Crio conteúdos práticos para ajudar pessoas a resolverem problemas reais no Excel, ganhar produtividade e usar planilhas com mais confiança no trabalho e nos estudos.</p>
+        <div style="display:flex;gap:32px;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;color:#fff;">+200</div>
+            <div style="font-size:13px;color:#8FD9B6;">vídeos publicados</div>
+          </div>
+          <div>
+            <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;color:#fff;">6</div>
+            <div style="font-size:13px;color:#8FD9B6;">trilhas de aprendizado</div>
+          </div>
+          <div>
+            <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;color:#fff;">100%</div>
+            <div style="font-size:13px;color:#8FD9B6;">conteúdo em português</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section data-screen-label="Home — Chamada final" style="background:#1F8F5F;padding:64px 32px;">
+    <div class="etd-final" style="max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:32px;">
+      <div>
+        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#fff;margin:0 0 12px;">Quer aprender Excel de forma prática?</h2>
+        <p style="font-size:16px;color:#E7F5EE;margin:0;max-width:520px;">Acesse o canal, escolha uma trilha e comece por uma dica que você pode aplicar hoje.</p>
+      </div>
+      <div id="contato" style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#" style="text-decoration:none;background:#fff;color:#0F3D2E;font-weight:700;font-size:15px;padding:14px 26px;border-radius:7px;white-space:nowrap;">Acessar YouTube</a>
+        <a href="#" style="text-decoration:none;background:transparent;border:1.5px solid #fff;color:#fff;font-weight:700;font-size:15px;padding:12.5px 26px;border-radius:7px;white-space:nowrap;">Entrar em contato</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer data-screen-label="Home — Footer" style="background:#0F3D2E;padding:40px 32px;">
+    <div style="max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="26" height="26" viewBox="0 0 56 56">
+          <rect x="1" y="1" width="54" height="54" rx="12" fill="#1F8F5F"/>
+          <path d="M18 33 L25 40 L42 16" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;color:#fff;">Excel Top Dicas</div>
+      </div>
+      <div style="font-size:13px;color:#8FA39C;">© 2026 Excel Top Dicas. Todos os direitos reservados.</div>
+      <div style="display:flex;gap:20px;font-size:13px;color:#CFE9DC;">
+        <a href="#" style="text-decoration:none;color:inherit;">YouTube</a>
+        <a href="#" style="text-decoration:none;color:inherit;">Instagram</a>
+        <a href="#" style="text-decoration:none;color:inherit;">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const cellStyles = [
+      { bg: "#0F3D2E", color: "#fff" },
+      { bg: "#E7F5EE", color: "#146B45" },
+      { bg: "#F4F7F6", color: "#33443F" },
+      { bg: "#F2C94C", color: "#0F3D2E" },
+    ];
+    const heroCells = Array.from({ length: 16 }).map((_, i) => {
+      const s = cellStyles[i % cellStyles.length];
+      const val = i % 4 === 3 ? "✓" : i % 5 === 0 ? "=SOMA()" : (100 + i * 12).toString();
+      return { v: val, bg: s.bg, color: s.color };
+    });
+
+    const heroBars = [38, 52, 44, 64, 58, 76, 68].map((h) => ({
+      h: h + "%",
+      color: h > 60 ? "#F2C94C" : "#1F8F5F",
+    }));
+
+    const levelStyles = {
+      "Básico": { bg: "#E7F5EE", color: "#1F8F5F" },
+      "Intermediário": { bg: "#FDF3DA", color: "#8A6D1A" },
+      "Avançado": { bg: "#123B4A", color: "#fff" },
+    };
+
+    const rawVideos = [
+      { category: "Fórmulas", title: "PROCV e ÍNDICE+CORRESP na prática", duration: "12:40", level: "Básico" },
+      { category: "Dashboards", title: "Dashboard de vendas do zero em 20 min", duration: "24:05", level: "Intermediário" },
+      { category: "Power Query", title: "Automatize a limpeza de dados", duration: "18:22", level: "Intermediário" },
+      { category: "VBA / Automação", title: "Sua primeira macro em 10 minutos", duration: "15:37", level: "Avançado" },
+      { category: "Produtividade", title: "10 atalhos que todo mundo deveria usar", duration: "09:14", level: "Básico" },
+      { category: "Desafios", title: "Resolva esta planilha comigo (desafio real)", duration: "21:50", level: "Avançado" },
+    ];
+    const videos = rawVideos.map((v, i) => ({
+      ...v,
+      id: "video-thumb-" + i,
+      levelBg: levelStyles[v.level].bg,
+      levelColor: levelStyles[v.level].color,
+    }));
+
+    const topics = [
+      { name: "Fórmulas", desc: "Do básico ao avançado, com casos reais de uso.", iconHtml: { __html: '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h3"/>' } },
+      { name: "Produtividade", desc: "Atalhos, rotinas e truques para ganhar tempo.", iconHtml: { __html: '<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>' } },
+      { name: "Dashboards", desc: "Painéis visuais claros para decisões rápidas.", iconHtml: { __html: '<path d="M4 20V10M12 20V4M20 20v-7"/>' } },
+      { name: "Power Query", desc: "Conecte, transforme e automatize seus dados.", iconHtml: { __html: '<path d="M12 3v6M8 6l4 3 4-3"/><rect x="4" y="12" width="16" height="8" rx="1"/>' } },
+      { name: "VBA / Automação", desc: "Macros para eliminar tarefas repetitivas.", iconHtml: { __html: '<path d="M8 3 4 12l4 9M16 3l4 9-4 9"/>' } },
+      { name: "Desafios de Excel", desc: "Pratique com problemas reais, passo a passo.", iconHtml: { __html: '<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>' } },
+    ];
+
+    const tracks = [
+      { step: 1, name: "Comece do zero", lessons: 12, desc: "Interface, navegação e primeiros passos com planilhas." },
+      { step: 2, name: "Funções essenciais", lessons: 18, desc: "As fórmulas que resolvem 90% do seu dia a dia." },
+      { step: 3, name: "Excel para trabalho", lessons: 15, desc: "Relatórios, controle de dados e rotinas do escritório." },
+      { step: 4, name: "Automatize tarefas", lessons: 10, desc: "Power Query e VBA para eliminar trabalho manual." },
+      { step: 5, name: "Dashboards profissionais", lessons: 9, desc: "Construa painéis visuais prontos para apresentar." },
+    ];
+
+    return { heroCells, heroBars, videos, topics, tracks };
+  }
+}
+
+</script>
+</body>
+</html>
